@@ -1,71 +1,74 @@
-@extends('layouts.app')
+<x-app-layout>
+    <x-slot name="header">
+        <div class="flex items-center justify-between">
+            <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+                {{ __('Daftar Peminjaman Buku') }}
+            </h2>
+            <a href="{{ route('borrowings.create') }}"
+               class="px-4 py-2 bg-blue-600 text-white rounded">
+                + Tambah Peminjaman
+            </a>
+        </div>
+    </x-slot>
 
-@section('title', 'Daftar Peminjaman Buku')
+    <div class="py-12">
+        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6 text-gray-900">
+                @if (session('success'))
+                    <div class="mb-4 text-green-700">
+                        {{ session('success') }}
+                    </div>
+                @endif
 
-@section('content')
-    <h2>Daftar Peminjaman Buku</h2>
-    
-    @if(session('success'))
-        <div style="color: green; margin-bottom: 15px;">{{ session('success') }}</div>
-    @endif
-    @if(session('error'))
-        <div style="color: red; margin-bottom: 15px;">{{ session('error') }}</div>
-    @endif
+                @if (session('error'))
+                    <div class="mb-4 text-red-700">
+                        {{ session('error') }}
+                    </div>
+                @endif
 
-    <a href="{{ route('borrowings.create') }}" style="display: inline-block; margin-bottom: 15px; padding: 6px 12px; background-color: #4F53EA; color: white; text-decoration: none; border-radius: 4px;">
-        + Catat Peminjaman Baru
-    </a>
-
-    <table border="1" cellpadding="8" cellspacing="0" style="width: 100%; border-collapse: collapse;">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Nama Anggota</th>
-                <th>Judul Buku</th>
-                <th>Petugas</th>
-                <th>Tgl Pinjam</th>
-                <th>Jatuh Tempo</th>
-                <th>Tgl Kembali</th>
-                <th>Status</th>
-                <th>Aksi</th>
-            </tr>
-        </thead>
-        <tbody>
-            @forelse($borrowings as $item)
-                <tr>
-                    <td>{{ $item->id }}</td>
-                    <td>{{ $item->member?->name ?? 'Tidak ditemukan' }}</td>
-                    <td>{{ $item->book?->judul ?? 'Tidak ditemukan' }}</td>
-                    <td>{{ $item->user?->name ?? 'Tidak ditemukan' }}</td>
-                    <td>{{ $item->borrow_date }}</td>
-                    <td>{{ $item->due_date }}</td>
-                    <td>{{ $item->return_date ?? '-' }}</td>
-                    <td>
-                        @if($item->status === 'borrowed')
-                            <span style="color: orange; font-weight: bold;">Dipinjam</span>
-                        @else
-                            <span style="color: green; font-weight: bold;">Dikembalikan</span>
-                        @endif
-                    </td>
-                    <td>
-                        @if($item->status === 'borrowed')
-                            <form action="{{ route('borrowings.return', $item->id) }}" method="POST" onsubmit="return confirm('Yakin ingin memproses pengembalian buku ini?')">
-                               @csrf
-                               @method('PATCH')
-                               <button type="submit" style="background-color: #28a745; color: white; border: none; padding: 4px 8px; cursor: pointer; border-radius: 3px;">
-                                   Kembalikan
-                               </button>
-                            </form>
-                        @else
-                            <span>Selesai</span>
-                        @endif
-                    </td>
-                </tr>
-            @empty
-                <tr>
-                    <td colspan="9" style="text-align: center;">Belum ada data peminjaman.</td>
-                </tr>
-            @endforelse
-        </tbody>
-    </table>
-@endsection
+                <table class="w-full border-collapse border">
+                    <thead>
+                        <tr>
+                            <th class="border p-2">Member</th>
+                            <th class="border p-2">Buku</th>
+                            <th class="border p-2">Tgl Pinjam</th>
+                            <th class="border p-2">Jatuh Tempo</th>
+                            <th class="border p-2">Tgl Kembali</th>
+                            <th class="border p-2">Status</th>
+                            <th class="border p-2">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse ($borrowings as $borrowing)
+                            <tr>
+                                <td class="border p-2">{{ $borrowing->member->name ?? $borrowing->member_id }}</td>
+                                <td class="border p-2">{{ $borrowing->book->title ?? $borrowing->book_id }}</td>
+                                <td class="border p-2">{{ $borrowing->borrow_date }}</td>
+                                <td class="border p-2">{{ $borrowing->due_date }}</td>
+                                <td class="border p-2">{{ $borrowing->return_date ?? '-' }}</td>
+                                <td class="border p-2">{{ $borrowing->status }}</td>
+                                <td class="border p-2">
+                                    @if ($borrowing->status === 'borrowed')
+                                        <form action="{{ route('borrowings.return', $borrowing->id) }}" method="POST">
+                                            @csrf
+                                            @method('PATCH')
+                                            <button type="submit" class="px-3 py-1 bg-green-600 text-white rounded">
+                                                Kembalikan
+                                            </button>
+                                        </form>
+                                    @else
+                                        <span>Selesai</span>
+                                    @endif
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="7" class="border p-2 text-center">Belum ada data peminjaman.</td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</x-app-layout>
