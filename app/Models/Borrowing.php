@@ -17,19 +17,16 @@ class Borrowing extends Model
         'status',
     ];
 
-    // Relasi ke Petugas/Admin yang melayani
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
-    // Relasi ke Anggota Perpustakaan
     public function member(): BelongsTo
     {
         return $this->belongsTo(Member::class);
     }
 
-    // Relasi ke Buku yang dipinjam
     public function book(): BelongsTo
     {
         return $this->belongsTo(Book::class);

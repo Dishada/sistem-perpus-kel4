@@ -10,7 +10,7 @@ class UserController extends Controller
 {
     public function index()
     {
-        \$users = User::latest()->paginate(10);
+        $users = User::latest()->paginate(10);
         return view('users.index', compact('users'));
     }
 
@@ -19,9 +19,9 @@ class UserController extends Controller
         return view('users.create');
     }
 
-    public function store(Request \$request)
+    public function store(Request $request)
     {
-        \$request->validate([
+        $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users',
             'password' => 'required|string|min:8',
@@ -29,36 +29,36 @@ class UserController extends Controller
         ]);
 
         User::create([
-            'name' => \$request->name,
-            'email' => \$request->email,
-            'password' => Hash::make(\$request->password),
-            'role' => \$request->role,
+            'name' => $request->name,
+            'email' => $request->email,
+            'password' => Hash::make($request->password),
+            'role' => $request->role,
         ]);
 
         return redirect()->route('users.index')->with('success', 'User berhasil ditambahkan!');
     }
 
-    public function edit(User \$user)
+    public function edit(User $user)
     {
         return view('users.edit', compact('user'));
     }
 
     public function update(Request $request, User$user)
     {
-        \$request->validate([
+        $request->validate([
             'name' => 'required|string|max:255',
-            'email' => 'required|string|email|max:255|unique:users,email,' . \$user->id,
+            'email' => 'required|string|email|max:255|unique:users,email,' . $user->id,
             'role' => 'required|in:admin,petugas',
             'password' => 'nullable|string|min:8',
         ]);
 
-        \$data = [
-            'name' => \$request->name,
-            'email' => \$request->email,
-            'role' => \$request->role,
+        $data = [
+            'name' => $request->name,
+            'email' => $request->email,
+            'role' => $request->role,
         ];
 
-        if (\$request->filled('password')) {
+        if ($request->filled('password')) {
             $data['password'] = Hash::make($request->password);
         }
 
@@ -67,14 +67,13 @@ class UserController extends Controller
         return redirect()->route('users.index')->with('success', 'Data user berhasil diperbarui!');
     }
 
-    public function destroy(User \$user)
+    public function destroy(User $user)
     {
-        // Hindari menghapus akun sendiri yang sedang login
-        if (auth()->user()->id === \$user->id) {
+        if (auth()->user()->id === $user->id) {
             return redirect()->route('users.index')->with('error', 'Anda tidak dapat menghapus akun Anda sendiri!');
         }
 
-        \$user->delete();
+        $user->delete();
         return redirect()->route('users.index')->with('success', 'User berhasil dihapus!');
     }
 }
