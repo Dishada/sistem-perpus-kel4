@@ -10,11 +10,40 @@
                     </a>
                 </div>
 
-                <!-- Navigation Links -->
                 <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
+
+                    @if (\Illuminate\Support\Facades\Route::has('borrowings.index'))
+                        <x-nav-link :href="route('borrowings.index')" :active="request()->routeIs('borrowings.*')">
+                            {{ __('Peminjaman') }}
+                        </x-nav-link>
+                    @endif
+
+                    @if (\Illuminate\Support\Facades\Route::has('members.index'))
+                        <x-nav-link :href="route('members.index')" :active="request()->routeIs('members.*')">
+                            {{ __('Member') }}
+                        </x-nav-link>
+                    @endif
+
+                    @if (\Illuminate\Support\Facades\Route::has('books.index'))
+                        <x-nav-link :href="route('books.index')" :active="request()->routeIs('books.*')">
+                            {{ __('Buku') }}
+                        </x-nav-link>
+                    @endif
+
+                    @if (\Illuminate\Support\Facades\Route::has('categories.index'))
+                        <x-nav-link :href="route('categories.index')" :active="request()->routeIs('categories.*')">
+                            {{ __('Kategori') }}
+                        </x-nav-link>
+                    @endif
+
+                    @if (\Illuminate\Support\Facades\Route::has('users.index'))
+                        <x-nav-link :href="route('users.index')" :active="request()->routeIs('users.*')">
+                            {{ __('Users') }}
+                        </x-nav-link>
+                    @endif
                 </div>
             </div>
 
@@ -70,6 +99,36 @@
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
+
+            @if (\Illuminate\Support\Facades\Route::has('borrowings.index'))
+                <x-responsive-nav-link :href="route('borrowings.index')" :active="request()->routeIs('borrowings.*')">
+                    {{ __('Peminjaman') }}
+                </x-responsive-nav-link>
+            @endif
+
+            @if (\Illuminate\Support\Facades\Route::has('members.index'))
+                <x-responsive-nav-link :href="route('members.index')" :active="request()->routeIs('members.*')">
+                    {{ __('Member') }}
+                </x-responsive-nav-link>
+            @endif
+
+            @if (\Illuminate\Support\Facades\Route::has('books.index'))
+                <x-responsive-nav-link :href="route('books.index')" :active="request()->routeIs('books.*')">
+                    {{ __('Buku') }}
+                </x-responsive-nav-link>
+            @endif
+
+            @if (\Illuminate\Support\Facades\Route::has('categories.index'))
+                <x-responsive-nav-link :href="route('categories.index')" :active="request()->routeIs('categories.*')">
+                    {{ __('Kategori') }}
+                </x-responsive-nav-link>
+            @endif
+
+            @if (\Illuminate\Support\Facades\Route::has('users.index'))
+                <x-responsive-nav-link :href="route('users.index')" :active="request()->routeIs('users.*')">
+                    {{ __('Users') }}
+                </x-responsive-nav-link>
+            @endif
         </div>
 
         <!-- Responsive Settings Options -->
