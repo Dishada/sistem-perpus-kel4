@@ -58,6 +58,23 @@ class MemberController extends Controller
             $data['telepon'] = $request->input('telepon');
         }
 
+        if (Schema::hasColumn('members', 'address')) {
+            $rules['address'] = ['nullable', 'string'];
+            $data['address'] = $request->input('address');
+        }
+
+        if (Schema::hasColumn('members', 'member_code')) {
+            $lastId = (Member::max('id') ?? 0) + 1;
+            $memberCode = 'MBR-' . str_pad($lastId, 4, '0', STR_PAD_LEFT);
+
+            while (Member::where('member_code', $memberCode)->exists()) {
+                $lastId++;
+                $memberCode = 'MBR-' . str_pad($lastId, 4, '0', STR_PAD_LEFT);
+            }
+
+            $data['member_code'] = $memberCode;
+        }
+
         $request->validate($rules);
 
         Member::create($data);
@@ -113,6 +130,11 @@ class MemberController extends Controller
         } elseif (Schema::hasColumn('members', 'telepon')) {
             $rules['telepon'] = ['nullable', 'string', 'max:50'];
             $data['telepon'] = $request->input('telepon');
+        }
+
+        if (Schema::hasColumn('members', 'address')) {
+            $rules['address'] = ['nullable', 'string'];
+            $data['address'] = $request->input('address');
         }
 
         $request->validate($rules);
